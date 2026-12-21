@@ -13,6 +13,7 @@ app.use('/api/formateurs', require('./routes/formateurs'));
 
 app.use('/api/modules', require('./routes/modules'));
 app.use('/api/seances', require('./routes/seances'));
+app.use('/api/tableau', require('./routes/tableau'));
 app.use('/api/activites', require('./routes/activites'));
 
 app.use((err, req, res, next) => {
