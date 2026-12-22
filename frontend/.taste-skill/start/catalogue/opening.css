@@ -1,0 +1,143 @@
+/* Order by the work itself. Identify the set in the margin. */
+.ts-catalogue {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);
+  min-block-size: min(96svh, 78vw);
+  padding: var(--space);
+  gap: clamp(.85rem, 1.65vw, 2rem);
+  align-items: center;
+  grid-template-columns: 3fr 9fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "title work"
+    "context work"
+    "menu work";
+  column-gap: var(--space);
+}
+.ts-catalogue > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+:where(.ts-catalogue :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-catalogue > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1.35rem;
+  font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  flex-direction: column;
+  align-items: start;
+  justify-self: start;
+  align-self: end;
+}
+.ts-catalogue > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(1.9rem, 3.65vw, 5rem);
+  font-weight: 415;
+  letter-spacing: -0.013em;
+  line-height: 1.05;
+}
+.ts-catalogue > .context {
+  grid-area: context;
+  font-size: clamp(1.125rem, 1.56vw, 2rem);
+  max-inline-size: 41ch;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  align-self: start;
+}
+.ts-catalogue > .work {
+  grid-area: work;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 2rem 1rem;
+}
+.ts-catalogue > .work > :first-child {
+  grid-row: span 2;
+  grid-column: span 2;
+}
+.ts-catalogue > .work img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 29svh;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.ts-catalogue > .work > :first-child img {
+  max-block-size: 64svh;
+}
+@media not all and (max-width: 760px) {
+  .ts-catalogue > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }
+  .ts-catalogue > .title { min-inline-size: auto; max-inline-size: min(6em,68vw); overflow-wrap: break-word; }
+}
+@media (max-width: 760px) {
+  .ts-catalogue {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "menu"
+      "title"
+      "context"
+      "work";
+    min-block-size: auto;
+  }
+  .ts-catalogue > .menu {
+    flex-direction: row;
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+  .ts-catalogue > .title {
+    font-size: clamp(1.65rem, 8.4vw, 11rem);
+  }
+  .ts-catalogue > .work {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+    gap: 1.25rem 1rem;
+  }
+  .ts-catalogue > .work > :first-child {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .ts-catalogue > .work > :nth-child(even) {
+    margin-block-start: 31%;
+  }
+  .ts-catalogue > .work img {
+    max-block-size: 38svh;
+  }
+}
+.ts-catalogue {
+  font-family: "Familjen Grotesk", system-ui, sans-serif;
+}
+.ts-catalogue > .title {
+  font-family: "Familjen Grotesk", system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.ts-catalogue > .menu {
+  font-weight: 460;
+  letter-spacing: normal;
+}
+.ts-catalogue > .menu > :is([rel~=home],[data-ts-home]) {
+  font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem);
+  font-family: "Familjen Grotesk", system-ui, sans-serif;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.ts-catalogue :where(button, input, select, textarea) {
+  font: inherit;
+}
+.ts-catalogue [hidden]:not([hidden="until-found"]) {
+  display: none;
+}

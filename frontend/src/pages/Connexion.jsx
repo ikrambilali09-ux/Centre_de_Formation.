@@ -18,7 +18,7 @@ export default function Connexion() {
   };
 
   return (
-    <Card title="Connexion" style={{ maxWidth: 420, margin: '40px auto' }}>
+    <Card className="auth-card" title="Connexion">
       <Form layout="vertical" onFinish={envoyer}>
         <Form.Item name="email" label="Email" rules={[{ required: true, type: 'email' }]}>
           <Input />
@@ -28,7 +28,7 @@ export default function Connexion() {
         </Form.Item>
         <Button type="primary" htmlType="submit" block>Se connecter</Button>
       </Form>
-      <p>Pas de compte ? <Link to="/inscription">S'inscrire</Link></p>
+      <p>Pas de compte ? <Link to="/inscription">S’inscrire</Link></p>
     </Card>
   );
 }

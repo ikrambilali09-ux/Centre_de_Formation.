@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Button, Card, Form, Input, InputNumber, Rate, Select, Table, Tabs, message } from 'antd';
+import { Button, Card, Form, Input, InputNumber, Rate, Select, Space, Table, Tabs, Tag, message } from 'antd';
 import api from '../services/api';
 import { ouvrirSocket } from '../services/socket';
 
@@ -39,6 +39,10 @@ export default function Suivi() {
   if (!d) return null;
   const present = (v, a) => d.presences.some((p) => p.verification_id === v.id && p.apprenant_id === a.id);
 
+  // Totaux de la dernière vérification lancée
+  const derniere = d.verifications[d.verifications.length - 1];
+  const presents = derniere ? d.apprenants.filter((a) => present(derniere, a)).length : 0;
+
   const qcm = (
     <>
       {d.questions.map((q) => (
@@ -74,6 +78,12 @@ export default function Suivi() {
   const presence = (
     <>
       <Button type="primary" onClick={() => agir(() => api.post(`/activites/${id}/verification`))}>Lancer la vérification</Button>
+      {derniere && (
+        <Space style={{ marginLeft: 16 }}>
+          <Tag color="green">Présents : {presents}</Tag>
+          <Tag color="red">Sans réponse : {d.apprenants.length - presents}</Tag>
+        </Space>
+      )}
       <Table rowKey="id" dataSource={d.apprenants} scroll={{ x: true }} style={{ marginTop: 16 }} columns={[
         { title: 'Apprenant (à distance)', dataIndex: 'nom' },
         ...d.verifications.map((v) => ({ title: v.heure, key: v.id, render: (_, a) => (present(v, a) ? '✅ Présent' : '❌ Sans réponse') })),

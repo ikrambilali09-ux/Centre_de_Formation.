@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Button, Col, Empty, Input, InputNumber, Row, Select, Space, message } from 'antd';
-import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import SeanceCard, { modes } from './SeanceCard';
+import InscriptionSeance from './InscriptionSeance';
 
 export default function Catalogue() {
   const { user } = useAuth();
-  const navigate = useNavigate();
+  const [aInscrire, setAInscrire] = useState(null);
   const [seances, setSeances] = useState([]);
   const [domaines, setDomaines] = useState([]);
   const [f, setF] = useState({});
@@ -20,7 +20,7 @@ export default function Catalogue() {
   }, []);
 
   const inscrire = async (s) => {
-    if (!user) return navigate('/connexion');
+    if (!user) return setAInscrire(s);
     try {
       await api.post(`/seances/${s.id}/inscription`, { mode: choix[s.id] });
       message.success('Inscription confirmée');
@@ -73,6 +73,7 @@ export default function Catalogue() {
           </Col>
         ))}
       </Row>
+      {aInscrire && <InscriptionSeance seance={aInscrire} onFermer={() => setAInscrire(null)} onInscrit={charger} />}
     </>
   );
 }

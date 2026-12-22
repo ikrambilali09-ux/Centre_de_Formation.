@@ -16,6 +16,7 @@ import MesInscriptions from './pages/MesInscriptions';
 import Suivi from './pages/Suivi';
 import Activite from './pages/Activite';
 import Presence from './pages/Presence';
+import './index.css';
 
 // Les pages de chaque rôle : [chemin, titre dans le menu, composant]
 const pages = {
@@ -33,20 +34,40 @@ export default function App() {
   const liens = [['/', 'Formations'], ...mesPages];
 
   return (
-    <ConfigProvider locale={frFR} theme={{ token: { colorPrimary: '#4f46e5', borderRadius: 10 } }}>
-      <Layout style={{ minHeight: '100vh' }}>
-        <Layout.Header style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <b style={{ color: 'white', whiteSpace: 'nowrap' }}>🎓 Centre de formation</b>
-          <Menu theme="dark" mode="horizontal" selectedKeys={[pathname]} style={{ flex: 1, minWidth: 0 }}
+    <ConfigProvider locale={frFR} theme={{
+      token: {
+        colorPrimary: '#78283f',
+        colorInfo: '#73515d',
+        colorSuccess: '#49745a',
+        colorWarning: '#a66b35',
+        colorError: '#a53f4b',
+        colorTextBase: '#39272d',
+        colorTextSecondary: '#745e62',
+        colorBgBase: '#f7f1e8',
+        colorBgContainer: '#fff9f2',
+        colorBgElevated: '#fff9f2',
+        colorBorder: '#e4d3d0',
+        colorBorderSecondary: '#e4d3d0',
+        borderRadius: 10,
+        fontFamily: 'Aptos, "Segoe UI", sans-serif',
+      },
+    }}>
+      <Layout className="app-shell">
+        <Layout.Header className="app-header">
+          <Link className="app-brand" to="/" aria-label="Accueil du Centre de formation">
+            <span className="app-brand-mark" aria-hidden="true">CF</span>
+            <span className="app-brand-name">Centre de formation</span>
+          </Link>
+          <Menu className="app-menu" mode="horizontal" selectedKeys={[pathname]}
             items={liens.map(([chemin, titre]) => ({ key: chemin, label: <Link to={chemin}>{titre}</Link> }))} />
-          {user ? <Button onClick={deconnecter}>Déconnexion</Button> : (
-            <Space>
+          {user ? <Button className="header-action" onClick={deconnecter}>Déconnexion</Button> : (
+            <Space className="header-actions">
               <Link to="/connexion"><Button>Connexion</Button></Link>
               <Link to="/inscription"><Button type="primary">Inscription</Button></Link>
             </Space>
           )}
         </Layout.Header>
-        <Layout.Content style={{ padding: 24, width: '100%', maxWidth: 1200, margin: '0 auto' }}>
+        <Layout.Content className="app-content">
           <Routes>
             <Route path="/" element={<Catalogue />} />
             <Route path="/connexion" element={<Connexion />} />
@@ -57,7 +78,7 @@ export default function App() {
           </Routes>
           <Presence />
         </Layout.Content>
-        <Layout.Footer style={{ textAlign: 'center' }}>Centre de formation · Projet React</Layout.Footer>
+        <Layout.Footer className="app-footer">Centre de formation</Layout.Footer>
       </Layout>
     </ConfigProvider>
   );

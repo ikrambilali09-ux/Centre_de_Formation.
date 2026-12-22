@@ -19,8 +19,9 @@ export default function Tableau() {
         {Object.entries(d.listes).map(([titre, lignes]) => (
           <Col key={titre} xs={24} lg={12}>
             <Card title={titre}>
-              <Table rowKey={(l) => `${l.titre}-${l.date}-${l.valeur}`} dataSource={lignes} size="small" pagination={{ pageSize: 5 }}
-                columns={[{ title: 'Module', dataIndex: 'titre' }, { title: 'Date', dataIndex: 'date' }, { title: '', dataIndex: 'valeur' }]} />
+              <Table rowKey={(l) => JSON.stringify(l)} dataSource={lignes} size="small" pagination={{ pageSize: 5 }}
+                scroll={{ x: true }}
+                columns={[...(lignes[0]?.nom ? [{ title: 'Apprenant', dataIndex: 'nom' }] : []), { title: 'Module', dataIndex: 'titre' }, { title: 'Date', dataIndex: 'date' }, { title: '', dataIndex: 'valeur' }]} />
             </Card>
           </Col>
         ))}
