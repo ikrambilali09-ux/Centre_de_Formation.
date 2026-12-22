@@ -1,5 +1,6 @@
 import { Button, ConfigProvider, Layout, Menu, Space } from 'antd';
 import frFR from 'antd/locale/fr_FR';
+import './theme.css';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Catalogue from './pages/Catalogue';
@@ -16,7 +17,6 @@ import MesInscriptions from './pages/MesInscriptions';
 import Suivi from './pages/Suivi';
 import Activite from './pages/Activite';
 import Presence from './pages/Presence';
-import './index.css';
 
 // Les pages de chaque rôle : [chemin, titre dans le menu, composant]
 const pages = {
@@ -35,39 +35,22 @@ export default function App() {
 
   return (
     <ConfigProvider locale={frFR} theme={{
-      token: {
-        colorPrimary: '#78283f',
-        colorInfo: '#73515d',
-        colorSuccess: '#49745a',
-        colorWarning: '#a66b35',
-        colorError: '#a53f4b',
-        colorTextBase: '#39272d',
-        colorTextSecondary: '#745e62',
-        colorBgBase: '#f7f1e8',
-        colorBgContainer: '#fff9f2',
-        colorBgElevated: '#fff9f2',
-        colorBorder: '#e4d3d0',
-        colorBorderSecondary: '#e4d3d0',
-        borderRadius: 10,
-        fontFamily: 'Aptos, "Segoe UI", sans-serif',
-      },
+      token: { colorPrimary: '#3B1F5C', colorLink: '#A8326B', borderRadius: 16, fontFamily: 'Manrope, sans-serif' },
+      components: { Layout: { headerBg: '#fff', bodyBg: '#FBF7FC', footerBg: '#FBF7FC' } },
     }}>
-      <Layout className="app-shell">
-        <Layout.Header className="app-header">
-          <Link className="app-brand" to="/" aria-label="Accueil du Centre de formation">
-            <span className="app-brand-mark" aria-hidden="true">CF</span>
-            <span className="app-brand-name">Centre de formation</span>
-          </Link>
-          <Menu className="app-menu" mode="horizontal" selectedKeys={[pathname]}
+      <Layout style={{ minHeight: '100vh' }}>
+        <Layout.Header style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <b className="marque" style={{ fontSize: 26, whiteSpace: 'nowrap' }}>Centre de formation</b>
+          <Menu mode="horizontal" selectedKeys={[pathname]} style={{ flex: 1, minWidth: 0 }}
             items={liens.map(([chemin, titre]) => ({ key: chemin, label: <Link to={chemin}>{titre}</Link> }))} />
-          {user ? <Button className="header-action" onClick={deconnecter}>Déconnexion</Button> : (
-            <Space className="header-actions">
+          {user ? <Button onClick={deconnecter}>Déconnexion</Button> : (
+            <Space>
               <Link to="/connexion"><Button>Connexion</Button></Link>
               <Link to="/inscription"><Button type="primary">Inscription</Button></Link>
             </Space>
           )}
         </Layout.Header>
-        <Layout.Content className="app-content">
+        <Layout.Content style={{ padding: 24, width: '100%', maxWidth: 1200, margin: '0 auto' }}>
           <Routes>
             <Route path="/" element={<Catalogue />} />
             <Route path="/connexion" element={<Connexion />} />
@@ -78,7 +61,7 @@ export default function App() {
           </Routes>
           <Presence />
         </Layout.Content>
-        <Layout.Footer className="app-footer">Centre de formation</Layout.Footer>
+        <Layout.Footer style={{ textAlign: 'center' }}>Centre de formation · Projet React</Layout.Footer>
       </Layout>
     </ConfigProvider>
   );

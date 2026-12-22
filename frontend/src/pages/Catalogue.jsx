@@ -3,6 +3,7 @@ import { Button, Col, Empty, Input, InputNumber, Row, Select, Space, message } f
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import SeanceCard, { modes } from './SeanceCard';
+import Hero from './Hero';
 import InscriptionSeance from './InscriptionSeance';
 
 export default function Catalogue() {
@@ -43,6 +44,7 @@ export default function Catalogue() {
 
   return (
     <>
+      <Hero seances={seances} />
       <Space wrap style={{ marginBottom: 16 }}>
         <Input.Search placeholder="Mot-clé" allowClear onChange={(e) => maj('mot')(e.target.value)} />
         <Select allowClear placeholder="Domaine / sous-domaine" style={{ width: 220 }} onChange={maj('domaine')}
